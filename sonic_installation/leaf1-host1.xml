@@ -1,0 +1,6 @@
+<network>
+  <name>leaf1-host1</name>
+  <uuid>3a21deac-a8ae-4352-b53f-37be1e7648ba</uuid>
+  <bridge name='virbr-1-1' stp='on' delay='0'/>
+  <mac address='52:54:00:7e:37:74'/>
+</network>

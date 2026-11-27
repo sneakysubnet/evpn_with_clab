@@ -1,0 +1,6 @@
+<network>
+  <name>leaf1-spine11</name>
+  <uuid>1abe652c-bdd3-42ca-8ca9-cb9d7de202e9</uuid>
+  <bridge name='virbr-1-11' stp='on' delay='0'/>
+  <mac address='52:54:00:9f:25:7d'/>
+</network>

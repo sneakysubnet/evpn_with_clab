@@ -1,0 +1,25 @@
+#copy image
+cp sonic-vs.img /var/lib/libvirt/images/leaf1.qcow2
+
+#create vm
+virt-install \
+  --name sonic2025 \
+  --memory 4096 --vcpus 2 \
+  --cpu host-passthrough \
+  --import \
+  --os-variant debian11 \
+  --disk path=/var/lib/libvirt/images/sonic2025.qcow2,bus=virtio \
+  --network network=default,model=e1000 \
+  --network bridge=virbr-1-11,model=e1000 \
+  --network bridge=virbr-1-1,model=e1000 \
+  --graphics none \
+  --console pty,target_type=serial \
+  --noautoconsole
+
+#default SONiC username and password
+admin
+YourPaSsWoRd
+
+#lanemap.ini location
+
+/usr/share/sonic/device/x86_64-kvm_x86_64-r0/Force10-S6000/lanemap.ini
