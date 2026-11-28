@@ -1,5 +1,5 @@
 #copy image
-cp sonic-vs.img /var/lib/libvirt/images/leaf1.qcow2
+cp sonic-vs.img /var/lib/libvirt/images/sonic2025.qcow2
 
 #create vm
 virt-install \
