@@ -1,0 +1,62 @@
+#Startup configuration
+cat /etc/sonic/config_db.json
+
+#sonic-cfggen help
+sonic-cfggen -H -k Force10-S6000 –help
+#default preset
+sonic-cfggen -H -k Force10-S6000 --preset t1
+#l1 preset
+sonic-cfggen -H -k Force10-S6000 --preset l1
+
+#cleaning initial configuration
+sonic-cfggen -H -k Force10-S6000 --preset l1 > /etc/sonic/config_db.json
+#putting startup config into running config
+config reload -y -f
+
+#adding vlan using CLI
+config vlan add 10
+
+#Redis
+redis-cli
+#Select CONFIG_DB
+select 4
+#Show keys
+keys “*”
+keys “*VLAN*”
+#Show key's values
+HGETALL VLAN|Vlan10
+#Create new key (adding vlan)
+HSET "VLAN|Vlan20" vlanid "20“
+
+#creating SVI
+config interface ip add Vlan10 10.10.10.1/24
+#setting port as access in vlan 10
+config vlan member add 10 -u Ethernet4
+
+#Checking MAC addresses (state) using Redis
+redis-cli 
+select 6
+keys “*FDB*” 
+
+#Setting BGP ASN via Redis
+sonic-db-cli CONFIG_DB hset "DEVICE_METADATA|localhost" bgp_asn 65001
+#Restarting bgp(frr) container to apply new config
+docker restart bgp
+
+
+
+#Separating FRR configuration at /etc/sonic/config_db.json 
+
+{
+  "localhost": {
+    "buffer_model": "traditional",
+    "docker_routing_config_mode": "split-unified",
+    "default_bgp_status": "up",
+    "default_pfcwd_status": "disable",
+    "hwsku": "Force10-S6000",
+    "mac": "22:cd:34:4e:25:a4",
+    "platform": "x86_64-kvm_x86_64-r0",
+    "timezone": "UTC"
+  }
+}
+
