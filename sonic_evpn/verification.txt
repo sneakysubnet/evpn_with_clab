@@ -1,0 +1,22 @@
+#SONiC CLI
+show vlan brief
+show vrf
+show ip interfaces
+show vxlan interface
+show vxlan tunnel
+show vxlan vrfvnimap 
+show vxlan vlanvnimap 
+
+#Linux
+ip a
+ip r
+ip vrf
+ip r s t 1001
+
+#FRR
+show bgp l2vpn evpn
+show evpn vni
+show evpn vni detail
+show evpn mac vni all
+show evpn arp-cache vni all 
+
